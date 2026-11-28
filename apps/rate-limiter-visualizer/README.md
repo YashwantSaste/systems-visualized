@@ -19,7 +19,7 @@ Structure
 - `src/types.ts`: app-specific algorithm ID and type (`RateLimiterAlgorithmId`, `RateLimiterAlgorithm`)
 - `src/App.tsx`: app wrapper connecting algorithm data and simulator to the shared shell
 - `src/components/`: `RateLimiterSimulator` + `RateLimiterCanvas`
-- `@systems-visualized/kit`: shared algorithm shell, UI primitives, slider, `cn`, canvas theme reader, and theme CSS
+- `@systems-visualized/visualizer-core`: shared algorithm shell, UI primitives, slider, `cn`, canvas theme reader, and theme CSS
 - Styling is Tailwind CSS v4 + shadcn theme variables; dark mode follows the system preference
 - Routes are hash based, e.g. `#/token-bucket`, `#/sliding-window-counter`
 

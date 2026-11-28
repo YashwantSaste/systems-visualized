@@ -1,4 +1,4 @@
-import { AlgorithmShell } from "@systems-visualized/kit";
+import { AlgorithmShell } from "@systems-visualized/visualizer-core";
 import { LOAD_BALANCING_ALGORITHMS } from "./data/loadBalancingAlgorithms";
 import LoadBalancerSimulator from "./components/LoadBalancerSimulator";
 import type { LoadBalancerAlgorithm } from "./types";

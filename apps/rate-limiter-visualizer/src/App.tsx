@@ -1,4 +1,4 @@
-import { AlgorithmShell } from "@systems-visualized/kit";
+import { AlgorithmShell } from "@systems-visualized/visualizer-core";
 import { RATE_LIMITING_ALGORITHMS } from "./data/rateLimitingAlgorithms";
 import RateLimiterSimulator from "./components/RateLimiterSimulator";
 import type { RateLimiterAlgorithm } from "./types";

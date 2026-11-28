@@ -1,4 +1,4 @@
-import type { BaseAlgorithm } from "@systems-visualized/kit";
+import type { BaseAlgorithm } from "@systems-visualized/visualizer-core";
 
 export type RateLimiterAlgorithmId =
   | "token-bucket"

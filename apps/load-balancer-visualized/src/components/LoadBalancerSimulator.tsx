@@ -8,7 +8,7 @@ import {
   cn,
   LabeledSlider,
   Slider,
-} from "@systems-visualized/kit";
+} from "@systems-visualized/visualizer-core";
 import LoadBalancerCanvas from "./LoadBalancerCanvas";
 import {
   DEFAULT_LOAD_BALANCER_CONFIG,

@@ -20,12 +20,12 @@ systems-visualized/
 └── package.json                    # npm workspaces + unified root scripts
 ```
 
-`packages/viz-kit/` contains the shared `@systems-visualized/kit` package:
+`packages/visualizer-core/` contains the shared `@systems-visualized/visualizer-core` package:
 theme CSS, reusable UI primitives, canvas theme utilities, and the generic
 algorithm shell.
 
 Each folder inside `apps/` is a React + Vite workspace that depends on the shared
-`@systems-visualized/kit` package for its theme, UI primitives, and algorithm
+`@systems-visualized/visualizer-core` package for its theme, UI primitives, and algorithm
 shell. The root shell automatically discovers every `apps/<folder>/src/App.tsx`, code-splits
 it with `React.lazy`, resolves its `@/` imports relative to its own `src/`
 directory, and routes between visualizers via `?project=<folder>` while keeping
@@ -33,7 +33,7 @@ each visualizer's internal `#/<algorithm>` hash routing intact.
 
 The apps still run as npm workspaces, but they are no longer drop-in folders that
 can be copied out and run without the repository: each imports the local
-`@systems-visualized/kit` workspace package.
+`@systems-visualized/visualizer-core` workspace package.
 
 ## Getting started
 
@@ -91,7 +91,7 @@ npm --workspace=rate-limiter-visualizer run dev
 
 Add a compatible React + Vite visualizer under `apps/<folder-name>/`. The root
 `apps/*` workspace glob discovers it automatically. Apps using the common
-algorithm layout can depend on `@systems-visualized/kit` and wrap their data and
+algorithm layout can depend on `@systems-visualized/visualizer-core` and wrap their data and
 simulator in `AlgorithmShell`; other apps can keep their own page structure.
 
 1. Place the new folder at `apps/<folder-name>/` with at least `src/App.tsx`
@@ -112,7 +112,7 @@ simulator in `AlgorithmShell`; other apps can keep their own page structure.
    }
    ```
 
-4. Add `@systems-visualized/kit` as a workspace dependency when using shared
+4. Add `@systems-visualized/visualizer-core` as a workspace dependency when using shared
    components. Add app-specific packages to its `package.json`, then run
    `npm install` at the repository root. Shared theme tokens belong in the kit;
    app-specific CSS stays in the app.
@@ -124,7 +124,7 @@ simulator in `AlgorithmShell`; other apps can keep their own page structure.
 
 ## Updating the base project or upstream visualizers
 
-Both apps depend on `@systems-visualized/kit`. Upstream app updates may touch
+Both apps depend on `@systems-visualized/visualizer-core`. Upstream app updates may touch
 files that now live in the kit, so review those changes and merge shared updates
 into the kit instead of restoring duplicate app copies.
 
@@ -145,18 +145,18 @@ git subtree pull --prefix=apps/load-balancer-visualized load-balancer-upstream m
 Merge app-specific updates under `apps/<visualizer-folder>/` (for example
 `src/data/`, `src/simulation/`, simulator and canvas components, `index.html`,
 and app metadata). Shared theme, primitives, and algorithm shell live in
-`packages/viz-kit/`.
+`packages/visualizer-core/`.
 
 **After updating an `apps/*` folder:**
 
-1. Compare app dependencies against `packages/viz-kit/package.json` to see if
+1. Compare app dependencies against `packages/visualizer-core/package.json` to see if
    packages were added or bumped, then run:
 
    ```bash
    npm install
    ```
 
-2. Put shared CSS token changes in `packages/viz-kit/src/theme.css`; keep
+2. Put shared CSS token changes in `packages/visualizer-core/src/theme.css`; keep
    app-specific styles in the app.
 3. Verify both the workspace and unified build:
 
@@ -169,10 +169,10 @@ and app metadata). Shared theme, primitives, and algorithm shell live in
 If the underlying base stack (React, Tailwind CSS, shadcn/ui, Vite, Geist font,
 or theme tokens) is updated:
 
-1. Update matching versions in `packages/viz-kit/package.json` and run
+1. Update matching versions in `packages/visualizer-core/package.json` and run
    `npm install`.
 2. Sync shared theme tokens and base styles into
-   `packages/viz-kit/src/theme.css`.
+   `packages/visualizer-core/src/theme.css`.
 3. Run the full verification suite before committing:
 
    ```bash

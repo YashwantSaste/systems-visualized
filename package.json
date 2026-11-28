@@ -19,7 +19,7 @@
   },
   "dependencies": {
     "@tailwindcss/vite": "^4.3.5",
-    "@systems-visualized/kit": "*",
+    "@systems-visualized/visualizer-core": "*",
     "react": "^18.3.1",
     "react-dom": "^18.3.1"
   },

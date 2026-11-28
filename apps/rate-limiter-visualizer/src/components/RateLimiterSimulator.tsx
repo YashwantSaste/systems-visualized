@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { Button, Card, CardContent, LabeledSlider } from "@systems-visualized/kit";
+import { Button, Card, CardContent, LabeledSlider } from "@systems-visualized/visualizer-core";
 import RateLimiterCanvas from "./RateLimiterCanvas";
 import {
   DEFAULT_RATE_LIMITER_CONFIG,
