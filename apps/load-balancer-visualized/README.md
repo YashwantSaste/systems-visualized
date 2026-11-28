@@ -11,10 +11,10 @@ Structure
 
 - `src/data/loadBalancingAlgorithms.ts`: all explanatory text, one entry per algorithm (edit here to change the write-ups)
 - `src/simulation/loadBalancerEngine.ts`: pure simulation logic, no React
-- `src/types.ts`: shared types (`LoadBalancerAlgorithmId`, `LoadBalancerAlgorithm`)
-- `src/components/`: Sidebar, AlgorithmPage, AlgorithmDetails, LabeledSlider, LoadBalancerSimulator + LoadBalancerCanvas
-- `src/components/ui/`: [shadcn/ui](https://ui.shadcn.com) primitives (button, card, slider, checkbox, badge)
-- `src/lib/`: `cn` re-export and the canvas theme reader
+- `src/types.ts`: app-specific algorithm ID and type (`LoadBalancerAlgorithmId`, `LoadBalancerAlgorithm`)
+- `src/App.tsx`: app wrapper connecting algorithm data and simulator to the shared shell
+- `src/components/`: `LoadBalancerSimulator` + `LoadBalancerCanvas`
+- `@systems-visualized/kit`: shared algorithm shell, UI primitives, slider, `cn`, canvas theme reader, and theme CSS
 - Styling is Tailwind CSS v4 + shadcn theme variables; dark mode follows the system preference
 - Routes are hash based, e.g. `#/round-robin`, `#/consistent-hashing`
 

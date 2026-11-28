@@ -20,11 +20,20 @@ systems-visualized/
 └── package.json                    # npm workspaces + unified root scripts
 ```
 
-Each folder inside `apps/` remains a self-contained React + Vite workspace. The
-root shell automatically discovers every `apps/<folder>/src/App.tsx`, code-splits
+`packages/viz-kit/` contains the shared `@systems-visualized/kit` package:
+theme CSS, reusable UI primitives, canvas theme utilities, and the generic
+algorithm shell.
+
+Each folder inside `apps/` is a React + Vite workspace that depends on the shared
+`@systems-visualized/kit` package for its theme, UI primitives, and algorithm
+shell. The root shell automatically discovers every `apps/<folder>/src/App.tsx`, code-splits
 it with `React.lazy`, resolves its `@/` imports relative to its own `src/`
 directory, and routes between visualizers via `?project=<folder>` while keeping
 each visualizer's internal `#/<algorithm>` hash routing intact.
+
+The apps still run as npm workspaces, but they are no longer drop-in folders that
+can be copied out and run without the repository: each imports the local
+`@systems-visualized/kit` workspace package.
 
 ## Getting started
 
@@ -80,8 +89,10 @@ npm --workspace=rate-limiter-visualizer run dev
 
 ## Adding a new visualizer folder
 
-Drop any compatible React + Vite visualizer folder into `apps/<folder-name>/`.
-No changes to the root shell or `package.json` workspaces list are required.
+Add a compatible React + Vite visualizer under `apps/<folder-name>/`. The root
+`apps/*` workspace glob discovers it automatically. Apps using the common
+algorithm layout can depend on `@systems-visualized/kit` and wrap their data and
+simulator in `AlgorithmShell`; other apps can keep their own page structure.
 
 1. Place the new folder at `apps/<folder-name>/` with at least `src/App.tsx`
    (default-exporting its root React component).
@@ -101,10 +112,10 @@ No changes to the root shell or `package.json` workspaces list are required.
    }
    ```
 
-4. If the new visualizer introduces npm packages not already installed at the
-   root, run `npm install` at the repository root (npm workspaces will hoist its
-   dependencies) and ensure any new CSS variables or plugins are present in
-   `src/index.css` if needed.
+4. Add `@systems-visualized/kit` as a workspace dependency when using shared
+   components. Add app-specific packages to its `package.json`, then run
+   `npm install` at the repository root. Shared theme tokens belong in the kit;
+   app-specific CSS stays in the app.
 5. Verify everything builds cleanly:
 
    ```bash
@@ -113,9 +124,9 @@ No changes to the root shell or `package.json` workspaces list are required.
 
 ## Updating the base project or upstream visualizers
 
-Because every visualizer inside `apps/` is kept untouched by the root shell,
-updating an existing visualizer from its upstream source—or updating the shared
-base template—stays clean and conflict-free.
+Both apps depend on `@systems-visualized/kit`. Upstream app updates may touch
+files that now live in the kit, so review those changes and merge shared updates
+into the kit instead of restoring duplicate app copies.
 
 ### 1. Updating a visualizer from its upstream repo
 
@@ -131,22 +142,22 @@ git subtree pull --prefix=apps/load-balancer-visualized load-balancer-upstream m
 
 **Option B — Manual sync / copy:**
 
-Replace or merge the updated files inside `apps/<visualizer-folder>/` (for
-example `src/`, `package.json`, `index.html`, `README.md`) without modifying the
-root files.
+Merge app-specific updates under `apps/<visualizer-folder>/` (for example
+`src/data/`, `src/simulation/`, simulator and canvas components, `index.html`,
+and app metadata). Shared theme, primitives, and algorithm shell live in
+`packages/viz-kit/`.
 
 **After updating an `apps/*` folder:**
 
-1. Compare `apps/<visualizer-folder>/package.json` against root `package.json`
-   to see if any dependencies were added or bumped, then run:
+1. Compare app dependencies against `packages/viz-kit/package.json` to see if
+   packages were added or bumped, then run:
 
    ```bash
    npm install
    ```
 
-2. Check `apps/<visualizer-folder>/src/index.css` for any newly added CSS
-   variables or `@theme` tokens and copy them into root `src/index.css` if
-   applicable.
+2. Put shared CSS token changes in `packages/viz-kit/src/theme.css`; keep
+   app-specific styles in the app.
 3. Verify both the workspace and unified build:
 
    ```bash
@@ -158,9 +169,10 @@ root files.
 If the underlying base stack (React, Tailwind CSS, shadcn/ui, Vite, Geist font,
 or theme tokens) is updated:
 
-1. Update the matching versions in root `package.json` (and in any `apps/*/package.json`
-   you want to keep aligned) and run `npm install`.
-2. Sync any updated theme tokens or base styles into `src/index.css`.
+1. Update matching versions in `packages/viz-kit/package.json` and run
+   `npm install`.
+2. Sync shared theme tokens and base styles into
+   `packages/viz-kit/src/theme.css`.
 3. Run the full verification suite before committing:
 
    ```bash

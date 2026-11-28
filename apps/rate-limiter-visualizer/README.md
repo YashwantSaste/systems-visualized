@@ -14,10 +14,10 @@ Structure
 
 - `src/data/rateLimitingAlgorithms.ts`: all explanatory text, one entry per algorithm (edit here to change the write-ups)
 - `src/simulation/rateLimiterEngine.ts`: pure simulation logic, no React (limiter decisions + request dot animation)
-- `src/types.ts`: shared types (`RateLimiterAlgorithmId`, `RateLimiterAlgorithm`)
-- `src/components/`: Sidebar, AlgorithmPage, AlgorithmDetails, LabeledSlider, RateLimiterSimulator + RateLimiterCanvas
-- `src/components/ui/`: [shadcn/ui](https://ui.shadcn.com) primitives (button, card, slider, badge)
-- `src/lib/`: `cn` re-export and the canvas theme reader
+- `src/types.ts`: app-specific algorithm ID and type (`RateLimiterAlgorithmId`, `RateLimiterAlgorithm`)
+- `src/App.tsx`: app wrapper connecting algorithm data and simulator to the shared shell
+- `src/components/`: `RateLimiterSimulator` + `RateLimiterCanvas`
+- `@systems-visualized/kit`: shared algorithm shell, UI primitives, slider, `cn`, canvas theme reader, and theme CSS
 - Styling is Tailwind CSS v4 + shadcn theme variables; dark mode follows the system preference
 - Routes are hash based, e.g. `#/token-bucket`, `#/sliding-window-counter`
 
