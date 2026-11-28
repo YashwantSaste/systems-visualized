@@ -1,6 +1,6 @@
 import { useEffect, useRef } from "react";
 import type { MouseEvent } from "react";
-import { readCanvasTheme } from "@/lib/canvasTheme";
+import { readCanvasTheme } from "@systems-visualized/kit";
 import {
   CLIENT_COUNT,
   SERVER_COLORS,

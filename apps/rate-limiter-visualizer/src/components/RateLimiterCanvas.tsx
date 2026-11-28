@@ -1,5 +1,5 @@
 import { useEffect, useRef } from "react";
-import { readCanvasTheme } from "@/lib/canvasTheme";
+import { readCanvasTheme } from "@systems-visualized/kit";
 import {
   HISTORY_SPAN_SECONDS,
   isWindowed,

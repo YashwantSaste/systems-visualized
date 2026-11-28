@@ -1,11 +1,14 @@
 import { useEffect, useState } from "react";
-import { cn } from "cn";
-import { Badge } from "@/components/ui/badge";
-import { Button } from "@/components/ui/button";
-import { Card, CardContent } from "@/components/ui/card";
-import { Checkbox } from "@/components/ui/checkbox";
-import { Slider } from "@/components/ui/slider";
-import LabeledSlider from "./LabeledSlider";
+import {
+  Badge,
+  Button,
+  Card,
+  CardContent,
+  Checkbox,
+  cn,
+  LabeledSlider,
+  Slider,
+} from "@systems-visualized/kit";
 import LoadBalancerCanvas from "./LoadBalancerCanvas";
 import {
   DEFAULT_LOAD_BALANCER_CONFIG,
