@@ -6,9 +6,11 @@ server (green) or bounces off rejected (red ✕). A gauge inside the limiter
 shows its internal level, and a timeline shows the last 20 seconds of
 decisions.
 
+Run these from the monorepo root (the app uses the local shared kit workspace):
+
     npm install
-    npm run dev
-    npm run typecheck
+    npm --workspace=rate-limiter-visualizer run dev
+    npm --workspace=rate-limiter-visualizer run typecheck
 
 Structure
 

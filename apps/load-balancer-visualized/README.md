@@ -3,9 +3,11 @@
 Interactive visualizer for nine load balancing algorithms, with a live
 simulation and a full write-up for each algorithm.
 
+Run these from the monorepo root (the app uses the local shared kit workspace):
+
     npm install
-    npm run dev
-    npm run typecheck
+    npm --workspace=load-balancer-visualizer run dev
+    npm --workspace=load-balancer-visualizer run typecheck
 
 Structure
 
