@@ -10,7 +10,9 @@ algorithms through interactive simulations and technical write-ups, built for
 systems-visualized/
 ├── apps/
 │   ├── load-balancer-visualized/   # Load balancing algorithms visualizer
-│   └── rate-limiter-visualizer/    # Rate limiting algorithms visualizer
+│   ├── rate-limiter-visualizer/    # Rate limiting algorithms visualizer
+│   ├── docker-visualized/          # Docker concepts visualizer
+│   └── kubernetes-visualized/      # Kubernetes concepts visualizer
 ├── src/
 │   ├── lib/registry.ts             # Auto-discovers apps/*/src/App.tsx
 │   ├── components/                 # Shell error boundary and helpers
@@ -23,6 +25,15 @@ systems-visualized/
 `packages/visualizer-core/` contains the shared `@systems-visualized/visualizer-core` package:
 theme CSS, reusable UI primitives, canvas theme utilities, and the generic
 algorithm shell.
+
+The repository currently includes four visualizers:
+
+- **Load balancing:** interactive simulations of load balancing algorithms.
+- **Rate limiting:** simulations of rate limiting algorithms and request decisions.
+- **Docker:** step-by-step diagrams covering containers vs. virtual machines, Docker
+  architecture, `docker run`, image layers and cache, and the container lifecycle.
+- **Kubernetes:** step-by-step diagrams covering the cluster, control plane, worker
+  nodes, application deployment and self-healing.
 
 Each folder inside `apps/` is a React + Vite workspace that depends on the shared
 `@systems-visualized/visualizer-core` package for its theme, UI primitives, and algorithm
@@ -47,6 +58,26 @@ npm run dev
 ```
 
 Open the local URL printed by Vite.
+
+## Visualizers
+
+The unified application discovers visualizers under `apps/` and lists them on the
+home page and in the top navigation.
+
+| Visualizer | Workspace | Concepts |
+| --- | --- | --- |
+| Load balancing | `load-balancer-visualizer` | Load balancing algorithms and live request distribution |
+| Rate limiting | `rate-limiter-visualizer` | Rate limiting algorithms and request decisions |
+| Docker | `docker-visualized` | Containers vs VMs, Docker architecture, `docker run`, image layers and cache, container lifecycle |
+| Kubernetes | `kubernetes-visualized` | Cluster overview, control plane, worker nodes, deploying an app, self-healing |
+
+Docker and Kubernetes use the shared `AlgorithmShell` and `StepDiagram` components
+to present each concept as a sequence of diagram steps. Use the Back, Next, and
+Play controls to move through a concept.
+
+The visualizer menu in the top bar and the concepts sidebar can each be collapsed
+while exploring a visualizer. Their toggle buttons bring the navigation back when
+needed, leaving more room for the diagram and simulator.
 
 ## Single deployment
 
@@ -85,6 +116,12 @@ To run a single workspace standalone:
 npm --workspace=load-balancer-visualizer run dev
 # Or:
 npm --workspace=rate-limiter-visualizer run dev
+
+# Docker concepts:
+npm --workspace=docker-visualized run dev
+
+# Kubernetes concepts:
+npm --workspace=kubernetes-visualized run dev
 ```
 
 ## Adding a new visualizer folder
@@ -123,15 +160,20 @@ simulator in `AlgorithmShell`; other apps can keep their own page structure.
    - **Order:** last. Apps without an `order` are placed after all numbered
      apps and sorted alphabetically by title.
 
-3. Choose an `order` number. Current apps: `1` load balancer, `2` rate limiter,
+3. _(Optional)_ Add `apps/<folder-name>/thumbnail.svg`, the picture shown at
+   the top of the app's card. Use `viewBox="0 0 320 140"` and style it with
+   the `tn-*` classes from `src/index.css` (`tn-box`, `tn-box-ok`, `tn-line`,
+   `tn-flow`, `tn-dot`, `tn-ok` and so on) so it follows light and dark mode.
+   Apps without a thumbnail show a plain icon.
+4. Choose an `order` number. Current apps: `1` load balancer, `2` rate limiter,
    `3` Docker, `4` Kubernetes. Use the next free number, or leave gaps (for
    example 10, 20, 30) if you want room to insert apps later. Restart
    `npm run dev` after changing these files.
-4. Add `@systems-visualized/visualizer-core` as a workspace dependency when using shared
+5. Add `@systems-visualized/visualizer-core` as a workspace dependency when using shared
    components. Add app-specific packages to its `package.json`, then run
    `npm install` at the repository root. Shared theme tokens belong in the kit;
    app-specific CSS stays in the app.
-5. Verify everything builds cleanly:
+6. Verify everything builds cleanly:
 
    ```bash
    npm run typecheck && npm run typecheck:workspaces && npm run build

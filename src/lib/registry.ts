@@ -12,6 +12,8 @@ export interface VisualizerEntry {
   readonly title: string;
   readonly description: string;
   readonly order: number;
+  /** Inline SVG markup from apps/<folder>/thumbnail.svg, if the app has one. */
+  readonly thumbnail: string | undefined;
   readonly Component: LazyExoticComponent<ComponentType>;
 }
 
@@ -36,6 +38,12 @@ const packageFiles = import.meta.glob<{
   description?: string;
 }>("/apps/*/package.json", {
   eager: true,
+  import: "default",
+});
+
+const thumbnailFiles = import.meta.glob<string>("/apps/*/thumbnail.svg", {
+  eager: true,
+  query: "?raw",
   import: "default",
 });
 
@@ -132,6 +140,7 @@ function buildRegistry(): readonly VisualizerEntry[] {
       title,
       description,
       order: manifest?.order ?? Number.MAX_SAFE_INTEGER,
+      thumbnail: thumbnailFiles[`/apps/${id}/thumbnail.svg`],
       Component: lazy(loader),
     });
   }

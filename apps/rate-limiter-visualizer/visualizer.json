@@ -1,5 +1,5 @@
 {
-  "title": "Rate limiting visualizer",
+  "title": "Rate Limiter",
   "description": "Interactive visualizer for five rate limiting algorithms, with animated requests, a live limiter gauge and a decision timeline.",
   "order": 2
 }
