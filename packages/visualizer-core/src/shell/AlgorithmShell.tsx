@@ -40,7 +40,7 @@ export default function AlgorithmShell<T extends BaseAlgorithm>({
       className={`grid min-h-screen ${
         sidebarOpen
           ? "lg:grid-cols-[260px_minmax(0,1fr)]"
-          : "lg:grid-cols-[56px_minmax(0,1fr)]"
+          : "lg:grid-cols-[40px_minmax(0,1fr)]"
       }`}
     >
       <Sidebar

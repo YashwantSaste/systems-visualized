@@ -19,14 +19,16 @@ export default function Sidebar<T extends BaseAlgorithm>({
     <nav
       aria-label="Concepts"
       className={cn(
-        "border-border bg-card p-3 transition-[width] duration-200 max-lg:border-b lg:sticky lg:top-0 lg:h-screen lg:overflow-auto lg:border-r",
-        collapsed ? "lg:w-14" : "lg:w-[260px]",
+        "border-border bg-card transition-[width,padding] duration-200 max-lg:border-b lg:sticky lg:top-0 lg:h-screen lg:overflow-auto lg:border-r",
+        collapsed ? "p-1 lg:w-10" : "p-3 lg:w-[260px]",
       )}
     >
       <div
         className={cn(
-          "mb-3 flex min-h-8 items-center",
-          collapsed ? "justify-center" : "justify-between gap-2",
+          "flex items-center",
+          collapsed
+            ? "mb-0 min-h-7 justify-center"
+            : "mb-3 min-h-8 justify-between gap-2",
         )}
       >
         {!collapsed && (
@@ -38,10 +40,13 @@ export default function Sidebar<T extends BaseAlgorithm>({
           aria-label={collapsed ? "Show concepts" : "Hide concepts"}
           aria-expanded={!collapsed}
           title={collapsed ? "Show concepts" : "Hide concepts"}
-          className="hover:bg-muted flex size-8 shrink-0 items-center justify-center rounded-md transition-colors"
+          className={cn(
+            "hover:bg-muted flex shrink-0 items-center justify-center rounded-md transition-colors",
+            collapsed ? "size-7" : "size-8",
+          )}
         >
           {collapsed ? (
-            <PanelLeftOpen className="size-4" />
+            <PanelLeftOpen className="size-3.5" />
           ) : (
             <PanelLeftClose className="size-4" />
           )}
