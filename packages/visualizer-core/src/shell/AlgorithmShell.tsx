@@ -18,6 +18,7 @@ export default function AlgorithmShell<T extends BaseAlgorithm>({
   const [algorithmId, setAlgorithmId] = useState<string>(
     parseAlgorithmIdFromHash,
   );
+  const [sidebarOpen, setSidebarOpen] = useState(true);
 
   useEffect(() => {
     const handleHashChange = (): void => {
@@ -35,11 +36,19 @@ export default function AlgorithmShell<T extends BaseAlgorithm>({
   if (!currentAlgorithm) return null;
 
   return (
-    <div className="grid min-h-screen lg:grid-cols-[260px_minmax(0,1fr)]">
+    <div
+      className={`grid min-h-screen ${
+        sidebarOpen
+          ? "lg:grid-cols-[260px_minmax(0,1fr)]"
+          : "lg:grid-cols-[56px_minmax(0,1fr)]"
+      }`}
+    >
       <Sidebar
         algorithms={algorithms}
         activeAlgorithmId={currentAlgorithm.id}
         title={sidebarTitle}
+        collapsed={!sidebarOpen}
+        onToggle={() => setSidebarOpen((open) => !open)}
       />
       <main className="w-full max-w-[1100px] p-3 lg:px-6 lg:pt-5 lg:pb-12">
         <AlgorithmPage

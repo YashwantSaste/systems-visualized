@@ -1,6 +1,13 @@
 import { Suspense, useEffect, useState, type MouseEvent } from "react";
 import { cn } from "cn";
-import { ArrowRight, Layers, Menu, X } from "lucide-react";
+import {
+  ArrowRight,
+  Layers,
+  Menu,
+  PanelTopClose,
+  PanelTopOpen,
+  X,
+} from "lucide-react";
 import CardThumbnail from "./components/CardThumbnail";
 import HeroIllustration from "./components/HeroIllustration";
 import VisualizerErrorBoundary from "./components/VisualizerErrorBoundary";
@@ -129,16 +136,17 @@ function TopBar({
   activeVisualizer: VisualizerEntry | undefined;
   onSelectProject: (projectId: string | null) => void;
 }) {
-  const [menuOpen, setMenuOpen] = useState(false);
+  const [desktopNavOpen, setDesktopNavOpen] = useState(true);
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   useEffect(() => {
-    if (!menuOpen) return;
+    if (!mobileMenuOpen) return;
     const handleKeyDown = (event: KeyboardEvent): void => {
-      if (event.key === "Escape") setMenuOpen(false);
+      if (event.key === "Escape") setMobileMenuOpen(false);
     };
     addEventListener("keydown", handleKeyDown);
     return () => removeEventListener("keydown", handleKeyDown);
-  }, [menuOpen]);
+  }, [mobileMenuOpen]);
 
   const items: readonly { id: string | null; label: string }[] = [
     { id: null, label: "All" },
@@ -158,7 +166,7 @@ function TopBar({
         onClick={(event) => {
           if (isModifiedClick(event)) return;
           event.preventDefault();
-          setMenuOpen(false);
+          setMobileMenuOpen(false);
           onSelectProject(item.id);
         }}
         className={className(isActive)}
@@ -176,7 +184,7 @@ function TopBar({
           onClick={(event) => {
             if (isModifiedClick(event)) return;
             event.preventDefault();
-            setMenuOpen(false);
+            setMobileMenuOpen(false);
             onSelectProject(null);
           }}
           className="flex shrink-0 items-center gap-2 text-sm font-semibold tracking-tight"
@@ -191,14 +199,20 @@ function TopBar({
         />
 
         <nav
+          id="desktop-nav"
           aria-label="Visualizers"
-          className="hidden min-w-0 items-center gap-1 overflow-x-auto py-1 md:flex"
+          className={cn(
+            "hidden min-w-0 items-center gap-1 overflow-x-auto py-1",
+            desktopNavOpen ? "md:flex" : "md:hidden",
+          )}
         >
           {items.map((item) =>
             renderLink(item, (isActive) =>
               cn(
                 "hover:bg-muted shrink-0 rounded-md px-2.5 py-1 text-xs font-medium transition-colors",
-                isActive ? "bg-muted text-foreground" : "text-muted-foreground",
+                isActive
+                  ? "bg-muted text-foreground"
+                  : "text-muted-foreground",
               ),
             ),
           )}
@@ -206,23 +220,47 @@ function TopBar({
 
         <button
           type="button"
-          aria-label={menuOpen ? "Close menu" : "Open menu"}
-          aria-expanded={menuOpen}
+          aria-label={
+            desktopNavOpen ? "Hide visualizer menu" : "Show visualizer menu"
+          }
+          aria-expanded={desktopNavOpen}
+          aria-controls="desktop-nav"
+          title={
+            desktopNavOpen ? "Hide visualizer menu" : "Show visualizer menu"
+          }
+          onClick={() => setDesktopNavOpen((open) => !open)}
+          className="hover:bg-muted ml-auto hidden size-9 shrink-0 items-center justify-center rounded-md transition-colors md:flex"
+        >
+          {desktopNavOpen ? (
+            <PanelTopClose className="size-4" />
+          ) : (
+            <PanelTopOpen className="size-4" />
+          )}
+        </button>
+
+        <button
+          type="button"
+          aria-label={mobileMenuOpen ? "Close menu" : "Open menu"}
+          aria-expanded={mobileMenuOpen}
           aria-controls="mobile-nav"
-          onClick={() => setMenuOpen((open) => !open)}
+          onClick={() => setMobileMenuOpen((open) => !open)}
           className="hover:bg-muted -mr-2 ml-auto flex size-9 shrink-0 items-center justify-center rounded-md transition-colors md:hidden"
         >
-          {menuOpen ? <X className="size-5" /> : <Menu className="size-5" />}
+          {mobileMenuOpen ? (
+            <X className="size-5" />
+          ) : (
+            <Menu className="size-5" />
+          )}
         </button>
       </div>
 
-      {menuOpen && (
+      {mobileMenuOpen && (
         <>
           <button
             type="button"
             tabIndex={-1}
             aria-hidden="true"
-            onClick={() => setMenuOpen(false)}
+            onClick={() => setMobileMenuOpen(false)}
             className="absolute inset-x-0 top-full -z-10 h-screen bg-black/30 md:hidden"
           />
           <nav
