@@ -37,11 +37,8 @@ export default function AlgorithmShell<T extends BaseAlgorithm>({
 
   return (
     <div
-      className={`grid min-h-screen ${
-        sidebarOpen
-          ? "lg:grid-cols-[260px_minmax(0,1fr)]"
-          : "lg:grid-cols-[40px_minmax(0,1fr)]"
-      }`}
+      className="visualizer-shell grid min-h-screen"
+      data-sidebar-collapsed={!sidebarOpen}
     >
       <Sidebar
         algorithms={algorithms}

@@ -1,5 +1,5 @@
 {
-  "title": "Load balancing visualizer",
+  "title": "Load balancer",
   "description": "Interactive visualizer for nine load balancing algorithms, with a live simulation and a full write-up for each algorithm.",
   "order": 1
 }

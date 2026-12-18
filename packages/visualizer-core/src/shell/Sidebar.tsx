@@ -18,35 +18,38 @@ export default function Sidebar<T extends BaseAlgorithm>({
   return (
     <nav
       aria-label="Concepts"
-      className={cn(
-        "border-border bg-card transition-[width,padding] duration-200 max-lg:border-b lg:sticky lg:top-0 lg:h-screen lg:overflow-auto lg:border-r",
-        collapsed ? "p-1 lg:w-10" : "p-3 lg:w-[260px]",
-      )}
+      data-collapsed={collapsed}
+      className="visualizer-sidebar border-border bg-card max-lg:border-b lg:sticky lg:top-0 lg:h-screen lg:overflow-auto lg:border-r"
     >
       <div
         className={cn(
-          "flex items-center",
+          "flex min-w-0 items-center",
           collapsed
-            ? "mb-0 min-h-7 justify-center"
-            : "mb-3 min-h-8 justify-between gap-2",
+            ? "mb-0 min-h-7 justify-start lg:justify-center"
+            : "mb-3 min-h-8 justify-between gap-3",
         )}
       >
         {!collapsed && (
-          <h1 className="min-w-0 text-lg font-semibold">{title}</h1>
+          <h1 className="min-w-0 text-base font-semibold leading-snug sm:text-lg">{title}</h1>
         )}
         <button
           type="button"
           onClick={onToggle}
-          aria-label={collapsed ? "Show concepts" : "Hide concepts"}
+          aria-label={collapsed ? "Expand concepts menu" : "Collapse concepts menu"}
           aria-expanded={!collapsed}
-          title={collapsed ? "Show concepts" : "Hide concepts"}
+          title={collapsed ? "Expand concepts menu" : "Collapse concepts menu"}
           className={cn(
             "hover:bg-muted flex shrink-0 items-center justify-center rounded-md transition-colors",
-            collapsed ? "size-7" : "size-8",
+            collapsed ? "gap-2 px-2 py-2 lg:flex-col lg:px-1" : "size-8",
           )}
         >
           {collapsed ? (
-            <PanelLeftOpen className="size-3.5" />
+            <>
+              <PanelLeftOpen className="size-4" />
+              <span className="text-[10px] font-medium">
+                Menu
+              </span>
+            </>
           ) : (
             <PanelLeftClose className="size-4" />
           )}

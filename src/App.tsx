@@ -178,7 +178,7 @@ function TopBar({
 
   return (
     <header className="border-border bg-card/95 sticky top-0 z-30 h-12 border-b backdrop-blur">
-      <div className="flex h-full items-center gap-3 px-4">
+      <div className="flex h-full min-w-0 items-center gap-3 px-3 sm:px-4">
         <a
           href={buildProjectUrl(null)}
           onClick={(event) => {
@@ -187,10 +187,10 @@ function TopBar({
             setMobileMenuOpen(false);
             onSelectProject(null);
           }}
-          className="flex shrink-0 items-center gap-2 text-sm font-semibold tracking-tight"
+          className="flex min-w-0 items-center gap-2 text-sm font-semibold tracking-tight"
         >
-          <Layers className="size-4" />
-          <span>Systems Visualized</span>
+          <Layers className="size-4 shrink-0" />
+          <span className="truncate">Systems Visualized</span>
         </a>
 
         <span
@@ -266,7 +266,7 @@ function TopBar({
           <nav
             id="mobile-nav"
             aria-label="Visualizers"
-            className="border-border bg-card absolute inset-x-0 top-full max-h-[calc(100vh-3rem)] overflow-y-auto border-b p-2 shadow-lg md:hidden"
+            className="border-border bg-card absolute inset-x-0 top-full max-h-[calc(100dvh-3rem)] space-y-1 overflow-y-auto border-b px-3 py-2 shadow-lg md:hidden"
           >
             {items.map((item) =>
               renderLink(item, (isActive) =>
