@@ -96,22 +96,37 @@ simulator in `AlgorithmShell`; other apps can keep their own page structure.
 
 1. Place the new folder at `apps/<folder-name>/` with at least `src/App.tsx`
    (default-exporting its root React component).
-2. Metadata is inferred automatically:
-   - **Title:** `<title>` in `index.html` (falls back to formatted folder name)
-   - **Description:** `description` in `package.json` or the first paragraph of
-     `README.md`
-3. _(Optional)_ Add `apps/<folder-name>/visualizer.json` to customize how it
-   appears in the shell:
+2. Add `apps/<folder-name>/visualizer.json`. The shell reads it first for the
+   card's title, description and position:
 
    ```json
    {
      "title": "Consistent Hashing",
      "description": "Interactive visualization of hash rings and virtual nodes.",
-     "order": 3,
+     "order": 5,
      "hidden": false
    }
    ```
 
+   | Field         | Meaning                                                 |
+   | ------------- | ------------------------------------------------------- |
+   | `title`       | Card title                                              |
+   | `description` | Card description                                        |
+   | `order`       | Position in the overview grid, lowest first (see below) |
+   | `hidden`      | Set to `true` to leave the app out of the shell         |
+
+   Every field is optional. A missing field falls back to:
+
+   - **Title:** `<title>` in `index.html`, then the formatted folder name
+   - **Description:** `description` in `package.json`, then the first paragraph
+     of `README.md`
+   - **Order:** last. Apps without an `order` are placed after all numbered
+     apps and sorted alphabetically by title.
+
+3. Choose an `order` number. Current apps: `1` load balancer, `2` rate limiter,
+   `3` Docker, `4` Kubernetes. Use the next free number, or leave gaps (for
+   example 10, 20, 30) if you want room to insert apps later. Restart
+   `npm run dev` after changing these files.
 4. Add `@systems-visualized/visualizer-core` as a workspace dependency when using shared
    components. Add app-specific packages to its `package.json`, then run
    `npm install` at the repository root. Shared theme tokens belong in the kit;
