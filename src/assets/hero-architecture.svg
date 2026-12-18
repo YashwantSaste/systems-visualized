@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 250" fill="none">
+  <style>
+    .hv-line { stroke: var(--muted-foreground); stroke-opacity: 0.45; stroke-width: 1.5; fill: none; }
+    .hv-flow { stroke: var(--success); stroke-width: 2.5; fill: none; stroke-linecap: round; stroke-dasharray: 6 5; animation: hv-flow 1.2s linear infinite; }
+    .hv-group { fill: var(--muted); fill-opacity: 0.5; stroke: var(--border); stroke-width: 1.5; stroke-dasharray: 5 4; }
+    .hv-box { fill: var(--card); stroke: var(--border); stroke-width: 1.5; }
+    .hv-box-ok { fill: var(--card); stroke: var(--success); stroke-width: 2; }
+    .hv-dot { fill: var(--foreground); }
+    .hv-ok { fill: var(--success); }
+    .hv-cont { fill: var(--muted); stroke: var(--muted-foreground); stroke-opacity: 0.6; stroke-width: 1.2; }
+    .hv-token-on { fill: var(--foreground); }
+    .hv-token-off { fill: var(--muted); stroke: var(--border); stroke-width: 1; }
+    .hv-text { fill: var(--muted-foreground); font-family: inherit; font-size: 11px; font-weight: 500; }
+    .hv-cap { fill: var(--muted-foreground); font-family: inherit; font-size: 10.5px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; }
+    @keyframes hv-flow { to { stroke-dashoffset: -22; } }
+    @media (prefers-reduced-motion: reduce) { .hv-flow { animation: none; } }
+  </style>
+
+  <!-- Kubernetes cluster -->
+  <rect class="hv-group" x="268" y="10" width="164" height="226" rx="14" />
+  <text class="hv-cap" x="282" y="31">Cluster</text>
+
+  <!-- Connections -->
+  <path class="hv-line" d="M38 108 76 138M38 138h38M38 168 76 138" />
+  <path class="hv-flow" d="M140 138h38" />
+  <path class="hv-line" d="M222 138 284 70M222 138 284 134M222 138 284 198" />
+  <path class="hv-flow" d="M222 138 284 134" />
+
+  <!-- Clients -->
+  <circle class="hv-dot" cx="30" cy="108" r="6" />
+  <circle class="hv-dot" cx="30" cy="138" r="6" />
+  <circle class="hv-dot" cx="30" cy="168" r="6" />
+  <text class="hv-text" x="30" y="204" text-anchor="middle">Requests</text>
+
+  <!-- Rate limiter: token bucket -->
+  <rect class="hv-box" x="76" y="88" width="64" height="100" rx="10" />
+  <circle class="hv-token-on" cx="98" cy="108" r="6" />
+  <circle class="hv-token-on" cx="118" cy="108" r="6" />
+  <circle class="hv-token-on" cx="98" cy="130" r="6" />
+  <circle class="hv-token-off" cx="118" cy="130" r="6" />
+  <circle class="hv-token-off" cx="98" cy="152" r="6" />
+  <circle class="hv-token-off" cx="118" cy="152" r="6" />
+  <text class="hv-text" x="108" y="204" text-anchor="middle">Rate limiter</text>
+
+  <!-- Load balancer -->
+  <circle class="hv-box" cx="200" cy="138" r="22" />
+  <path class="hv-line" style="stroke-opacity: 0.9; stroke-width: 1.8" d="M190 138h20M205 131l7 7-7 7" />
+  <text class="hv-text" x="200" y="204" text-anchor="middle">Load balancer</text>
+
+  <!-- Pods with containers -->
+  <rect class="hv-box" x="284" y="44" width="132" height="52" rx="10" />
+  <rect class="hv-cont" x="296" y="56" width="26" height="28" rx="4" />
+  <rect class="hv-cont" x="328" y="56" width="26" height="28" rx="4" />
+  <text class="hv-text" x="392" y="74" text-anchor="middle">Pod</text>
+  <rect class="hv-box-ok" x="284" y="108" width="132" height="52" rx="10" />
+  <rect class="hv-ok" x="296" y="120" width="26" height="28" rx="4" />
+  <rect class="hv-cont" x="328" y="120" width="26" height="28" rx="4" />
+  <text class="hv-text" x="392" y="138" text-anchor="middle">Pod</text>
+  <rect class="hv-box" x="284" y="172" width="132" height="52" rx="10" />
+  <rect class="hv-cont" x="296" y="184" width="26" height="28" rx="4" />
+  <rect class="hv-cont" x="328" y="184" width="26" height="28" rx="4" />
+  <text class="hv-text" x="392" y="202" text-anchor="middle">Pod</text>
+</svg>

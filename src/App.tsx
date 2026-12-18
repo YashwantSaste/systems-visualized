@@ -1,6 +1,7 @@
 import { Suspense, useEffect, useState, type MouseEvent } from "react";
 import { cn } from "cn";
 import { ArrowRight, Layers } from "lucide-react";
+import HeroIllustration from "./components/HeroIllustration";
 import VisualizerErrorBoundary from "./components/VisualizerErrorBoundary";
 import {
   VISUALIZERS,
@@ -44,14 +45,18 @@ function OverviewPage({
 }) {
   return (
     <main className="w-full px-4 py-8 sm:px-6 lg:px-8 lg:py-10">
-      <header className="mb-8">
-        <h1 className="text-2xl font-bold tracking-tight sm:text-3xl">
-          Systems Visualized
-        </h1>
-        <p className="text-muted-foreground mt-2 max-w-2xl text-sm sm:text-base">
-          Interactive simulations and technical write-ups for core system design
-          algorithms. Pick a topic below to explore how it behaves under load.
-        </p>
+      <header className="border-border bg-card mb-8 flex flex-col gap-6 overflow-hidden rounded-2xl border p-6 sm:p-8 md:flex-row md:items-center md:justify-between md:gap-10">
+        <div className="max-w-xl">
+          <h1 className="text-2xl font-bold tracking-tight sm:text-3xl">
+            Systems Visualized
+          </h1>
+          <p className="text-muted-foreground mt-2 text-sm sm:text-base">
+            Interactive simulations and technical write-ups for core system
+            design algorithms. Pick a topic below to explore how it behaves
+            under load.
+          </p>
+        </div>
+        <HeroIllustration className="mx-auto w-full max-w-xs shrink-0 sm:max-w-sm md:mx-0 md:max-w-md [&>svg]:h-auto [&>svg]:w-full" />
       </header>
 
       {missingProjectId && (
