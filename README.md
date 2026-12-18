@@ -123,15 +123,20 @@ simulator in `AlgorithmShell`; other apps can keep their own page structure.
    - **Order:** last. Apps without an `order` are placed after all numbered
      apps and sorted alphabetically by title.
 
-3. Choose an `order` number. Current apps: `1` load balancer, `2` rate limiter,
+3. _(Optional)_ Add `apps/<folder-name>/thumbnail.svg`, the picture shown at
+   the top of the app's card. Use `viewBox="0 0 320 140"` and style it with
+   the `tn-*` classes from `src/index.css` (`tn-box`, `tn-box-ok`, `tn-line`,
+   `tn-flow`, `tn-dot`, `tn-ok` and so on) so it follows light and dark mode.
+   Apps without a thumbnail show a plain icon.
+4. Choose an `order` number. Current apps: `1` load balancer, `2` rate limiter,
    `3` Docker, `4` Kubernetes. Use the next free number, or leave gaps (for
    example 10, 20, 30) if you want room to insert apps later. Restart
    `npm run dev` after changing these files.
-4. Add `@systems-visualized/visualizer-core` as a workspace dependency when using shared
+5. Add `@systems-visualized/visualizer-core` as a workspace dependency when using shared
    components. Add app-specific packages to its `package.json`, then run
    `npm install` at the repository root. Shared theme tokens belong in the kit;
    app-specific CSS stays in the app.
-5. Verify everything builds cleanly:
+6. Verify everything builds cleanly:
 
    ```bash
    npm run typecheck && npm run typecheck:workspaces && npm run build

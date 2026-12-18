@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 140" fill="none">
+  <rect class="tn-box" x="24" y="112" width="272" height="18" rx="5" />
+  <text class="tn-text" x="160" y="125" text-anchor="middle">HOST OS</text>
+  <rect class="tn-box" x="24" y="88" width="272" height="18" rx="5" />
+  <text class="tn-text" x="160" y="101" text-anchor="middle">DOCKER ENGINE</text>
+  <rect class="tn-box" x="24" y="8" width="80" height="74" rx="8" />
+  <rect class="tn-cont" x="34" y="18" width="60" height="14" rx="4" />
+  <rect class="tn-cont" x="34" y="38" width="60" height="14" rx="4" />
+  <rect class="tn-cont" x="34" y="58" width="60" height="14" rx="4" />
+  <rect class="tn-box-ok" x="120" y="8" width="80" height="74" rx="8" />
+  <rect class="tn-ok" x="130" y="18" width="60" height="14" rx="4" />
+  <rect class="tn-cont" x="130" y="38" width="60" height="14" rx="4" />
+  <rect class="tn-cont" x="130" y="58" width="60" height="14" rx="4" />
+  <rect class="tn-box" x="216" y="8" width="80" height="74" rx="8" />
+  <rect class="tn-cont" x="226" y="18" width="60" height="14" rx="4" />
+  <rect class="tn-cont" x="226" y="38" width="60" height="14" rx="4" />
+  <rect class="tn-cont" x="226" y="58" width="60" height="14" rx="4" />
+</svg>

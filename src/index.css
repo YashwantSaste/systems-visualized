@@ -1,1 +1,80 @@
 @import "@systems-visualized/visualizer-core/theme.css";
+/* Card thumbnails: apps/<folder>/thumbnail.svg is inlined and styled with these classes. */
+.tn-line {
+  stroke: var(--muted-foreground);
+  stroke-opacity: 0.45;
+  stroke-width: 1.5;
+  fill: none;
+}
+.tn-flow {
+  stroke: var(--success);
+  stroke-width: 2.5;
+  fill: none;
+  stroke-linecap: round;
+  stroke-dasharray: 6 5;
+  animation: tn-flow 1.2s linear infinite;
+}
+.tn-group {
+  fill: var(--muted);
+  fill-opacity: 0.5;
+  stroke: var(--border);
+  stroke-width: 1.5;
+  stroke-dasharray: 5 4;
+}
+.tn-box {
+  fill: var(--card);
+  stroke: var(--border);
+  stroke-width: 1.5;
+}
+.tn-box-ok {
+  fill: var(--card);
+  stroke: var(--success);
+  stroke-width: 2;
+}
+.tn-dot {
+  fill: var(--foreground);
+}
+.tn-ok {
+  fill: var(--success);
+}
+.tn-bad {
+  stroke: var(--destructive);
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  fill: none;
+}
+.tn-cont {
+  fill: var(--muted);
+  stroke: var(--muted-foreground);
+  stroke-opacity: 0.5;
+  stroke-width: 1.2;
+}
+.tn-track {
+  fill: var(--muted);
+}
+.tn-bar {
+  fill: var(--muted-foreground);
+  fill-opacity: 0.55;
+}
+.tn-token-off {
+  fill: var(--muted);
+  stroke: var(--border);
+  stroke-width: 1;
+}
+.tn-text {
+  fill: var(--muted-foreground);
+  font-family: inherit;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+}
+@keyframes tn-flow {
+  to {
+    stroke-dashoffset: -22;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .tn-flow {
+    animation: none;
+  }
+}

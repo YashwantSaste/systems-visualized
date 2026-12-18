@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 140" fill="none">
+  <path class="tn-line" d="M16 70h108M184 70h120" />
+  <path class="tn-flow" d="M184 70h112" />
+  <circle class="tn-dot" cx="22" cy="70" r="5" />
+  <circle class="tn-dot" cx="44" cy="70" r="5" />
+  <circle class="tn-dot" cx="66" cy="70" r="5" />
+  <circle class="tn-dot" cx="88" cy="70" r="5" />
+  <circle class="tn-dot" cx="110" cy="70" r="5" />
+  <path class="tn-bad" d="M92 22l10 10M102 22l-10 10" />
+  <path class="tn-bad" d="M70 108l10 10M80 108l-10 10" />
+  <rect class="tn-box" x="124" y="28" width="60" height="84" rx="10" />
+  <circle class="tn-dot" cx="142" cy="48" r="6" />
+  <circle class="tn-dot" cx="166" cy="48" r="6" />
+  <circle class="tn-dot" cx="142" cy="70" r="6" />
+  <circle class="tn-token-off" cx="166" cy="70" r="6" />
+  <circle class="tn-token-off" cx="142" cy="92" r="6" />
+  <circle class="tn-token-off" cx="166" cy="92" r="6" />
+  <circle class="tn-ok" cx="214" cy="70" r="5" />
+  <circle class="tn-ok" cx="244" cy="70" r="5" />
+  <circle class="tn-ok" cx="274" cy="70" r="5" />
+</svg>

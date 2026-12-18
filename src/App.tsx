@@ -1,6 +1,7 @@
 import { Suspense, useEffect, useState, type MouseEvent } from "react";
 import { cn } from "cn";
 import { ArrowRight, Layers } from "lucide-react";
+import CardThumbnail from "./components/CardThumbnail";
 import HeroIllustration from "./components/HeroIllustration";
 import VisualizerErrorBoundary from "./components/VisualizerErrorBoundary";
 import {
@@ -91,24 +92,27 @@ function OverviewPage({
                 event.preventDefault();
                 onSelectProject(entry.id);
               }}
-              className="group border-border bg-card hover:border-foreground/25 hover:bg-accent/40 flex flex-col justify-between rounded-xl border p-5 transition-colors"
+              className="group border-border bg-card hover:border-foreground/25 hover:bg-accent/40 flex flex-col overflow-hidden rounded-xl border transition-colors"
             >
-              <div>
-                <div className="flex items-start justify-between gap-2">
-                  <h2 className="text-base font-semibold">{entry.title}</h2>
+              <CardThumbnail svg={entry.thumbnail} />
+              <div className="flex flex-1 flex-col justify-between p-5">
+                <div>
+                  <div className="flex items-start justify-between gap-2">
+                    <h2 className="text-base font-semibold">{entry.title}</h2>
+                  </div>
+                  <p className="text-muted-foreground mt-2 line-clamp-3 text-sm leading-relaxed">
+                    {entry.description}
+                  </p>
                 </div>
-                <p className="text-muted-foreground mt-2 line-clamp-3 text-sm leading-relaxed">
-                  {entry.description}
-                </p>
-              </div>
-              <div className="mt-5 flex items-center justify-between gap-2 pt-2">
-                <code className="text-muted-foreground bg-muted rounded px-1.5 py-0.5 font-mono text-[11px]">
-                  apps/{entry.id}
-                </code>
-                <span className="inline-flex items-center gap-1 text-xs font-medium transition-transform group-hover:translate-x-0.5">
-                  Explore
-                  <ArrowRight className="size-3.5" />
-                </span>
+                <div className="mt-5 flex items-center justify-between gap-2 pt-2">
+                  <code className="text-muted-foreground bg-muted rounded px-1.5 py-0.5 font-mono text-[11px]">
+                    apps/{entry.id}
+                  </code>
+                  <span className="inline-flex items-center gap-1 text-xs font-medium transition-transform group-hover:translate-x-0.5">
+                    Explore
+                    <ArrowRight className="size-3.5" />
+                  </span>
+                </div>
               </div>
             </a>
           ))}
