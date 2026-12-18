@@ -18,3 +18,10 @@ export {
 } from "./components/ui/card";
 export { Checkbox } from "./components/ui/checkbox";
 export { Slider } from "./components/ui/slider";
+export { default as StepDiagram } from "./components/StepDiagram";
+export type {
+  DiagramEdge,
+  DiagramNode,
+  DiagramSpec,
+  DiagramStep,
+} from "./components/StepDiagram";

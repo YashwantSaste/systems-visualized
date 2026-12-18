@@ -1,0 +1,5 @@
+{
+  "title": "Kubernetes",
+  "description": "Step through Kubernetes architecture: control plane, worker nodes, how a deployment is scheduled and how the cluster heals itself.",
+  "order": 4
+}
