@@ -1,0 +1,5 @@
+{
+  "title": "Docker",
+  "description": "Step through how Docker works: containers vs VMs, the daemon, docker run, image layers and the container lifecycle.",
+  "order": 3
+}
