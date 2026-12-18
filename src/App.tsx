@@ -1,6 +1,6 @@
 import { Suspense, useEffect, useState, type MouseEvent } from "react";
 import { cn } from "cn";
-import { ArrowRight, Layers } from "lucide-react";
+import { ArrowRight, Layers, Menu, X } from "lucide-react";
 import CardThumbnail from "./components/CardThumbnail";
 import HeroIllustration from "./components/HeroIllustration";
 import VisualizerErrorBoundary from "./components/VisualizerErrorBoundary";
@@ -129,6 +129,45 @@ function TopBar({
   activeVisualizer: VisualizerEntry | undefined;
   onSelectProject: (projectId: string | null) => void;
 }) {
+  const [menuOpen, setMenuOpen] = useState(false);
+
+  useEffect(() => {
+    if (!menuOpen) return;
+    const handleKeyDown = (event: KeyboardEvent): void => {
+      if (event.key === "Escape") setMenuOpen(false);
+    };
+    addEventListener("keydown", handleKeyDown);
+    return () => removeEventListener("keydown", handleKeyDown);
+  }, [menuOpen]);
+
+  const items: readonly { id: string | null; label: string }[] = [
+    { id: null, label: "All" },
+    ...VISUALIZERS.map((entry) => ({ id: entry.id, label: entry.title })),
+  ];
+
+  const renderLink = (
+    item: { id: string | null; label: string },
+    className: (isActive: boolean) => string,
+  ) => {
+    const isActive = (activeVisualizer?.id ?? null) === item.id;
+    return (
+      <a
+        key={item.id ?? "all"}
+        href={buildProjectUrl(item.id)}
+        aria-current={isActive ? "page" : undefined}
+        onClick={(event) => {
+          if (isModifiedClick(event)) return;
+          event.preventDefault();
+          setMenuOpen(false);
+          onSelectProject(item.id);
+        }}
+        className={className(isActive)}
+      >
+        {item.label}
+      </a>
+    );
+  };
+
   return (
     <header className="border-border bg-card/95 sticky top-0 z-30 h-12 border-b backdrop-blur">
       <div className="flex h-full items-center gap-3 px-4">
@@ -137,6 +176,7 @@ function TopBar({
           onClick={(event) => {
             if (isModifiedClick(event)) return;
             event.preventDefault();
+            setMenuOpen(false);
             onSelectProject(null);
           }}
           className="flex shrink-0 items-center gap-2 text-sm font-semibold tracking-tight"
@@ -145,54 +185,64 @@ function TopBar({
           <span>Systems Visualized</span>
         </a>
 
-        <span aria-hidden="true" className="bg-border h-4 w-px shrink-0" />
+        <span
+          aria-hidden="true"
+          className="bg-border hidden h-4 w-px shrink-0 md:block"
+        />
 
         <nav
           aria-label="Visualizers"
-          className="flex min-w-0 items-center gap-1 overflow-x-auto py-1"
+          className="hidden min-w-0 items-center gap-1 overflow-x-auto py-1 md:flex"
         >
-          <a
-            href={buildProjectUrl(null)}
-            aria-current={!activeVisualizer ? "page" : undefined}
-            onClick={(event) => {
-              if (isModifiedClick(event)) return;
-              event.preventDefault();
-              onSelectProject(null);
-            }}
-            className={cn(
-              "hover:bg-muted shrink-0 rounded-md px-2.5 py-1 text-xs font-medium transition-colors",
-              !activeVisualizer
-                ? "bg-muted text-foreground"
-                : "text-muted-foreground",
-            )}
+          {items.map((item) =>
+            renderLink(item, (isActive) =>
+              cn(
+                "hover:bg-muted shrink-0 rounded-md px-2.5 py-1 text-xs font-medium transition-colors",
+                isActive ? "bg-muted text-foreground" : "text-muted-foreground",
+              ),
+            ),
+          )}
+        </nav>
+
+        <button
+          type="button"
+          aria-label={menuOpen ? "Close menu" : "Open menu"}
+          aria-expanded={menuOpen}
+          aria-controls="mobile-nav"
+          onClick={() => setMenuOpen((open) => !open)}
+          className="hover:bg-muted -mr-2 ml-auto flex size-9 shrink-0 items-center justify-center rounded-md transition-colors md:hidden"
+        >
+          {menuOpen ? <X className="size-5" /> : <Menu className="size-5" />}
+        </button>
+      </div>
+
+      {menuOpen && (
+        <>
+          <button
+            type="button"
+            tabIndex={-1}
+            aria-hidden="true"
+            onClick={() => setMenuOpen(false)}
+            className="absolute inset-x-0 top-full -z-10 h-screen bg-black/30 md:hidden"
+          />
+          <nav
+            id="mobile-nav"
+            aria-label="Visualizers"
+            className="border-border bg-card absolute inset-x-0 top-full max-h-[calc(100vh-3rem)] overflow-y-auto border-b p-2 shadow-lg md:hidden"
           >
-            All
-          </a>
-          {VISUALIZERS.map((entry) => {
-            const isActive = activeVisualizer?.id === entry.id;
-            return (
-              <a
-                key={entry.id}
-                href={buildProjectUrl(entry.id)}
-                aria-current={isActive ? "page" : undefined}
-                onClick={(event) => {
-                  if (isModifiedClick(event)) return;
-                  event.preventDefault();
-                  onSelectProject(entry.id);
-                }}
-                className={cn(
-                  "hover:bg-muted shrink-0 rounded-md px-2.5 py-1 text-xs font-medium transition-colors",
+            {items.map((item) =>
+              renderLink(item, (isActive) =>
+                cn(
+                  "hover:bg-muted block rounded-md px-3 py-2.5 text-sm font-medium transition-colors",
                   isActive
                     ? "bg-muted text-foreground"
                     : "text-muted-foreground",
-                )}
-              >
-                {entry.title}
-              </a>
-            );
-          })}
-        </nav>
-      </div>
+                ),
+              ),
+            )}
+          </nav>
+        </>
+      )}
     </header>
   );
 }
