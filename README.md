@@ -12,7 +12,8 @@ systems-visualized/
 │   ├── load-balancer-visualized/   # Load balancing algorithms visualizer
 │   ├── rate-limiter-visualizer/    # Rate limiting algorithms visualizer
 │   ├── docker-visualized/          # Docker concepts visualizer
-│   └── kubernetes-visualized/      # Kubernetes concepts visualizer
+│   ├── kubernetes-visualized/      # Kubernetes concepts visualizer
+│   └── proxy-visualized/           # Forward and reverse proxy visualizer
 ├── src/
 │   ├── lib/registry.ts             # Auto-discovers apps/*/src/App.tsx
 │   ├── components/                 # Shell error boundary and helpers
@@ -26,7 +27,7 @@ systems-visualized/
 theme CSS, reusable UI primitives, canvas theme utilities, and the generic
 algorithm shell.
 
-The repository currently includes four visualizers:
+The repository currently includes five visualizers:
 
 - **Load balancing:** interactive simulations of load balancing algorithms.
 - **Rate limiting:** simulations of rate limiting algorithms and request decisions.
@@ -34,6 +35,7 @@ The repository currently includes four visualizers:
   architecture, `docker run`, image layers and cache, and the container lifecycle.
 - **Kubernetes:** step-by-step diagrams covering the cluster, control plane, worker
   nodes, application deployment and self-healing.
+- **Proxies:** request playgrounds for forward and reverse proxies, plus a comparison.
 
 Each folder inside `apps/` is a React + Vite workspace that depends on the shared
 `@systems-visualized/visualizer-core` package for its theme, UI primitives, and algorithm
@@ -70,6 +72,7 @@ home page and in the top navigation.
 | Rate limiting | `rate-limiter-visualizer` | Rate limiting algorithms and request decisions |
 | Docker | `docker-visualized` | Containers vs VMs, Docker architecture, `docker run`, image layers and cache, container lifecycle |
 | Kubernetes | `kubernetes-visualized` | Cluster overview, control plane, worker nodes, deploying an app, self-healing |
+| Proxies | `proxy-visualized` | Forward proxy, reverse proxy, comparison |
 
 Docker and Kubernetes use the shared `AlgorithmShell` and `StepDiagram` components
 to present each concept as a sequence of diagram steps. Use the Back, Next, and
@@ -166,7 +169,8 @@ simulator in `AlgorithmShell`; other apps can keep their own page structure.
    `tn-flow`, `tn-dot`, `tn-ok` and so on) so it follows light and dark mode.
    Apps without a thumbnail show a plain icon.
 4. Choose an `order` number. Current apps: `1` load balancer, `2` rate limiter,
-   `3` Docker, `4` Kubernetes. Use the next free number, or leave gaps (for
+   `3` Docker, `4` Kubernetes,
+   `5` Proxies. Use the next free number, or leave gaps (for
    example 10, 20, 30) if you want room to insert apps later. Restart
    `npm run dev` after changing these files.
 5. Add `@systems-visualized/visualizer-core` as a workspace dependency when using shared

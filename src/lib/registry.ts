@@ -133,7 +133,7 @@ function buildRegistry(): readonly VisualizerEntry[] {
       manifest?.description?.trim() ||
       pkg?.description?.trim() ||
       extractReadmeSummary(readme) ||
-      `Interactive visualization for ${title}.`;
+      `Live demo and notes for ${title}.`;
 
     entries.push({
       id,
