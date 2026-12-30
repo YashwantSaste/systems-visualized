@@ -106,9 +106,16 @@ function Arrow({
   );
 }
 
-export default function StepDiagram({ spec }: { spec: DiagramSpec }) {
+export default function StepDiagram({
+  spec,
+  autoPlay = false,
+}: {
+  spec: DiagramSpec;
+  /** Start playing as soon as the diagram mounts. */
+  autoPlay?: boolean;
+}) {
   const [stepIndex, setStepIndex] = useState(0);
-  const [playing, setPlaying] = useState(false);
+  const [playing, setPlaying] = useState(autoPlay);
   const lastIndex = spec.steps.length - 1;
   const step = spec.steps[stepIndex];
 

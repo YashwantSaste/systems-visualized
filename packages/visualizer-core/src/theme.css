@@ -17,7 +17,7 @@
 
 @media (min-width: 64rem) {
   .visualizer-shell {
-    grid-template-columns: 260px minmax(0, 1fr);
+    grid-template-columns: var(--sidebar-width, 260px) minmax(0, 1fr);
   }
 
   .visualizer-shell[data-sidebar-collapsed="true"] {
